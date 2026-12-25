@@ -1433,5 +1433,146 @@
       if (window.lucide) window.lucide.createIcons();
     });
   </script>
+<!-- Chip the robot guide -->
+<style>
+#chip-guide{position:fixed;right:18px;bottom:18px;z-index:9999;font-family:Inter,system-ui,sans-serif}
+#chip-bubble{position:absolute;right:6px;bottom:104px;width:300px;max-width:calc(100vw - 36px);background:#fff;color:#0f172a;border:1px solid #e2e8f0;border-radius:18px;box-shadow:0 20px 50px rgba(2,6,23,.25);padding:14px 16px;transform-origin:bottom right;transition:.25s}
+.dark #chip-bubble{background:#0f172a;color:#f1f5f9;border-color:#1e293b}
+#chip-guide.closed #chip-bubble{opacity:0;transform:scale(.8) translateY(10px);pointer-events:none}
+#chip-bubble:after{content:"";position:absolute;right:34px;bottom:-8px;width:16px;height:16px;background:inherit;border-right:1px solid #e2e8f0;border-bottom:1px solid #e2e8f0;transform:rotate(45deg)}
+.dark #chip-bubble:after{border-color:#1e293b}
+#chip-name{font-weight:800;font-size:14px}
+#chip-msg{font-size:13.5px;line-height:1.55;margin-top:4px;color:#475569}
+.dark #chip-msg{color:#cbd5e1}
+.chip-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip-btn{font-size:12px;font-weight:700;padding:6px 11px;border-radius:999px;border:1px solid #e2e8f0;background:#f8fafc;color:#334155;cursor:pointer;transition:.15s}
+.chip-btn:hover{transform:translateY(-1px)}
+.dark .chip-btn{background:#1e293b;border-color:#334155;color:#e2e8f0}
+.chip-btn.primary{background:var(--chip-accent,#2563eb);border-color:transparent;color:#fff}
+#chip-custom{display:none;margin-top:10px;border-top:1px dashed #e2e8f0;padding-top:10px}
+.dark #chip-custom{border-color:#334155}
+#chip-custom.open{display:block}
+#chip-custom input{width:100%;font-size:13px;padding:7px 10px;border-radius:10px;border:1px solid #cbd5e1;background:transparent;color:inherit;outline:none}
+.skin-dot{width:26px;height:26px;border-radius:50%;cursor:pointer;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+#chip-bot{width:86px;height:96px;cursor:pointer;animation:chipFloat 3s ease-in-out infinite;filter:drop-shadow(0 12px 18px rgba(2,6,23,.35));transition:.2s;background:none;border:none;padding:0}
+#chip-bot:hover{transform:scale(1.06) rotate(-2deg)}
+@keyframes chipFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.chip-eye{animation:chipBlink 4.2s infinite;transform-origin:center;transform-box:fill-box}
+@keyframes chipBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+.chip-arm{animation:chipWave 2.4s ease-in-out infinite;transform-origin:88% 30%;transform-box:fill-box}
+@keyframes chipWave{0%,100%{transform:rotate(0)}50%{transform:rotate(-22deg)}}
+.chip-highlight{outline:3px solid var(--chip-accent,#2563eb)!important;outline-offset:6px;border-radius:16px;transition:outline-color .3s}
+@media print{#chip-guide{display:none}}
+@media(max-width:640px){#chip-bot{width:70px;height:78px}#chip-bubble{bottom:88px}}
+</style>
+<div id="chip-guide">
+  <div id="chip-bubble" role="dialog" aria-label="Robot guide">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <span id="chip-name">Chip 🤖</span>
+      <button id="chip-close" aria-label="Close guide" style="background:none;border:none;cursor:pointer;font-size:16px;color:inherit;opacity:.6">✕</button>
+    </div>
+    <p id="chip-msg">Hi! I'm Chip, Swarat's robot guide. Want a quick tour of this portfolio?</p>
+    <div class="chip-row" id="chip-actions">
+      <button class="chip-btn primary" id="chip-tour">▶ Start tour</button>
+      <button class="chip-btn" data-go="skills">Skills</button>
+      <button class="chip-btn" data-go="experience">Experience</button>
+      <button class="chip-btn" data-go="contact">Contact</button>
+      <button class="chip-btn" id="chip-style">🎨 Customize me</button>
+    </div>
+    <div id="chip-custom">
+      <label style="font-size:12px;font-weight:700">My name</label>
+      <input id="chip-rename" maxlength="16" placeholder="Give me a name…" style="margin:6px 0 10px">
+      <label style="font-size:12px;font-weight:700">My look</label>
+      <div class="chip-row">
+        <button class="skin-dot" data-skin="classic" title="Classic" style="background:linear-gradient(135deg,#38bdf8,#2563eb)"></button>
+        <button class="skin-dot" data-skin="demon" title="Demon" style="background:linear-gradient(135deg,#ef4444,#111827)"></button>
+        <button class="skin-dot" data-skin="mint" title="Mint" style="background:linear-gradient(135deg,#6ee7b7,#0d9488)"></button>
+        <button class="skin-dot" data-skin="sunset" title="Sunset" style="background:linear-gradient(135deg,#fbbf24,#f97316)"></button>
+      </div>
+    </div>
+  </div>
+  <button id="chip-bot" aria-label="Open robot guide">
+    <svg viewBox="0 0 100 112" width="100%" height="100%">
+      <line x1="50" y1="6" x2="50" y2="20" stroke="var(--chip-accent,#2563eb)" stroke-width="4" stroke-linecap="round"/>
+      <circle id="chip-antenna" cx="50" cy="6" r="6" fill="#fbbf24"/>
+      <rect x="14" y="34" width="8" height="20" rx="4" fill="var(--chip-accent,#2563eb)"/>
+      <rect x="78" y="34" width="8" height="20" rx="4" fill="var(--chip-accent,#2563eb)"/>
+      <rect id="chip-head" x="20" y="20" width="60" height="48" rx="16" fill="#e8f1fe" stroke="var(--chip-accent,#2563eb)" stroke-width="3"/>
+      <rect x="28" y="30" width="44" height="28" rx="12" fill="#0f172a"/>
+      <circle class="chip-eye" cx="41" cy="43" r="4.5" fill="#38bdf8"/>
+      <circle class="chip-eye" cx="59" cy="43" r="4.5" fill="#38bdf8"/>
+      <path d="M43 52 Q50 57 57 52" stroke="#38bdf8" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <circle cx="33" cy="54" r="3.5" fill="#fda4af" opacity=".8"/>
+      <circle cx="67" cy="54" r="3.5" fill="#fda4af" opacity=".8"/>
+      <rect id="chip-body" x="32" y="72" width="36" height="26" rx="10" fill="var(--chip-accent,#2563eb)"/>
+      <circle cx="50" cy="84" r="5" fill="#fbbf24"/>
+      <g class="chip-arm"><rect x="68" y="74" width="9" height="22" rx="4.5" fill="var(--chip-accent,#2563eb)" transform="rotate(-35 72 76)"/></g>
+      <rect x="23" y="74" width="9" height="22" rx="4.5" fill="var(--chip-accent,#2563eb)" transform="rotate(18 27 76)"/>
+      <ellipse cx="50" cy="106" rx="20" ry="4" fill="#0f172a" opacity=".18"/>
+    </svg>
+  </button>
+</div>
+<script>
+(function(){
+  var skins={classic:{accent:"#2563eb",head:"#e8f1fe"},demon:{accent:"#dc2626",head:"#1f2937"},mint:{accent:"#0d9488",head:"#ecfdf5"},sunset:{accent:"#f97316",head:"#fff7ed"}};
+  var guide=document.getElementById('chip-guide'),msg=document.getElementById('chip-msg'),
+      nameEl=document.getElementById('chip-name'),actions=document.getElementById('chip-actions');
+  var botName=localStorage.getItem('chip-name')||'Chip';
+  function applySkin(s){var k=skins[s]||skins.classic;document.documentElement.style.setProperty('--chip-accent',k.accent);
+    document.getElementById('chip-head').setAttribute('fill',k.head);localStorage.setItem('chip-skin',s);}
+  function setName(n){botName=n||'Chip';nameEl.textContent=botName+' 🤖';localStorage.setItem('chip-name',botName);}
+  applySkin(localStorage.getItem('chip-skin')||'classic');setName(botName);
+  var steps=[
+    ['hero-section',"This is Swarat Chakraborty — ECE student at MCKVIE, open to internship opportunities."],
+    ['about',"About Me: who Swarat is and what he's looking for."],
+    ['experience',"Internships & Training — his hands-on industrial experience."],
+    ['education',"Education — his B.E. in ECE and academic record."],
+    ['skills',"Skills — try the search box here to find a specific skill fast."],
+    ['interests',"Interests & Hobbies — the creative side: editing, design and more."],
+    ['contact',"Get in Touch — email or call Swarat from here. That's the tour! 🎉"]];
+  var step=-1,highlighted=null;
+  function clearHi(){if(highlighted)highlighted.classList.remove('chip-highlight');highlighted=null;}
+  function go(id,text){var el=document.getElementById(id);if(!el)return;clearHi();
+    el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.add('chip-highlight');highlighted=el;
+    if(text)msg.textContent=text;setTimeout(clearHi,4500);}
+  function tourUI(){actions.innerHTML=
+    '<button class="chip-btn" id="chip-back">← Back</button>'+
+    '<button class="chip-btn primary" id="chip-next">'+(step>=steps.length-1?'Finish ✓':'Next →')+'</button>'+
+    '<button class="chip-btn" id="chip-end">End tour</button>';
+    document.getElementById('chip-next').onclick=function(){if(step>=steps.length-1){endTour();}else{step++;show();}};
+    document.getElementById('chip-back').onclick=function(){if(step>0){step--;show();}};
+    document.getElementById('chip-end').onclick=endTour;}
+  function show(){go(steps[step][0],steps[step][1]);tourUI();}
+  function endTour(){step=-1;clearHi();msg.textContent="Tour done! Tap me anytime, or jump straight to a section:";
+    actions.innerHTML='<button class="chip-btn primary" id="chip-tour">▶ Start tour</button>'+
+    '<button class="chip-btn" data-go="skills">Skills</button><button class="chip-btn" data-go="experience">Experience</button>'+
+    '<button class="chip-btn" data-go="contact">Contact</button><button class="chip-btn" id="chip-style">🎨 Customize me</button>';
+    bind();}
+  function bind(){
+    var t=document.getElementById('chip-tour');if(t)t.onclick=function(){step=0;show();};
+    var s=document.getElementById('chip-style');if(s)s.onclick=function(){document.getElementById('chip-custom').classList.toggle('open');};
+    actions.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){
+      var labels={skills:"Here are Swarat's skills — use the search to filter them.",
+        experience:"His internships and industrial training live here.",
+        contact:"You can email or call Swarat from here."};
+      go(b.dataset.go,labels[b.dataset.go]);};});}
+  bind();
+  document.getElementById('chip-close').onclick=function(){guide.classList.add('closed');clearHi();};
+  document.getElementById('chip-bot').onclick=function(){
+    if(guide.classList.contains('closed')){guide.classList.remove('closed');
+      msg.textContent="Hi again! I'm "+botName+". Want a tour, or shall I take you somewhere?";}
+    else{var lines=["Beep boop! Need directions? Pick a section below 👇",
+      "Fun fact: Swarat also makes anime edits as iamswarat 🎬",
+      "Tip: the Print CV button at the top saves this as a resume.",
+      "I'm "+botName+" — you can rename me in 🎨 Customize me!"];
+      msg.textContent=lines[Math.floor(Math.random()*lines.length)];}};
+  document.getElementById('chip-rename').addEventListener('input',function(e){
+    setName(e.target.value.trim());msg.textContent="I love it! Call me "+botName+" from now on 🤖";});
+  document.querySelectorAll('.skin-dot').forEach(function(d){d.onclick=function(){
+    applySkin(d.dataset.skin);msg.textContent="New look unlocked: "+d.title+"! How do I look?";};});
+  setTimeout(function(){if(!guide.classList.contains('closed'))
+    msg.textContent="Hi! I'm "+botName+", Swarat's robot guide. Tap ▶ Start tour and I'll show you around!";},600);
+})();
+</script>
 </body>
 </html>
